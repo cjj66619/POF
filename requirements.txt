@@ -1,0 +1,18 @@
+# Python dependencies for the POF insole + IMU gait-phase project.
+# Pin versions to taste; these are the libraries the code imports.
+
+numpy
+pandas
+scipy
+matplotlib
+scikit-learn           # StandardScaler + F1 / confusion-matrix metrics (recognition/)
+torch                  # cross-LSTM gait-phase classifier (recognition/). CPU build is fine.
+opencv-python          # imported as cv2 (POF video -> intensity)
+pyserial               # imported as serial (FSR GT-FSR-12 board)
+bleak                  # BLE, Movella DOT acquisition
+
+# --- manual / special ---
+# movelladot_pc_sdk    # Movella DOT PC SDK: proprietary wheel from Movella, NOT on PyPI.
+#                      # Needed ONLY to COLLECT IMU data. Install from Movella's SDK package.
+# winsound             # Windows-only standard library (audible cues in some acquisition scripts).
+#                      # Nothing to install on Windows; absent on Linux/macOS.

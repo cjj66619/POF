@@ -1,0 +1,15 @@
+# onboard-IMU + FSR session metadata (all epochs are time.time() seconds)
+session_folder=D:\Desktop\POF\POF_IMU_GaitPhase\POF_IMU_GaitPhase\data\raw\sessions\session_20260621_155719_walk5
+timestamp=20260621_155719
+go_epoch=1782028678.652983
+fsr_t0_epoch=1782028679.2977326
+duration_sec=20
+imu_mode=onboard (flash), export over USB with export_imu.py
+imu_output_rate=120
+fsr_port=com11
+fsr_measured_rate_hz=45.34293851675054
+fsr_frames=907
+fsr_columns=['L_toe', 'L_heel', 'R_toe', 'R_heel']
+fsr_file=FSRrec_20260621_155719_walk5.csv
+sensor_map[D4:22:CD:00:7F:30]=L_Shank
+sensor_map[D4:22:CD:00:7F:3A]=R_Shank

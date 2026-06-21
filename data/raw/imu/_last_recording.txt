@@ -1,0 +1,6 @@
+timestamp=20260621_155719
+session_folder=D:\Desktop\POF\POF_IMU_GaitPhase\POF_IMU_GaitPhase\data\raw\sessions\session_20260621_155719_walk5
+duration_sec=20
+output_rate=120
+L_Shank=D4:22:CD:00:7F:30
+R_Shank=D4:22:CD:00:7F:3A

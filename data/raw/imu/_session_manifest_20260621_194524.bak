@@ -1,0 +1,6 @@
+# rec_index	timestamp	tag	session_folder	go_epoch	duration_sec
+1	20260621_155235	walk1	D:\Desktop\POF\POF_IMU_GaitPhase\POF_IMU_GaitPhase\data\raw\sessions\session_20260621_155235_walk1	1782028382.222624	20
+2	20260621_155348	walk2	D:\Desktop\POF\POF_IMU_GaitPhase\POF_IMU_GaitPhase\data\raw\sessions\session_20260621_155348_walk2	1782028455.128757	20
+3	20260621_155454	walk3	D:\Desktop\POF\POF_IMU_GaitPhase\POF_IMU_GaitPhase\data\raw\sessions\session_20260621_155454_walk3	1782028521.903793	20
+4	20260621_155556	walk4	D:\Desktop\POF\POF_IMU_GaitPhase\POF_IMU_GaitPhase\data\raw\sessions\session_20260621_155556_walk4	1782028589.907743	20
+5	20260621_155719	walk5	D:\Desktop\POF\POF_IMU_GaitPhase\POF_IMU_GaitPhase\data\raw\sessions\session_20260621_155719_walk5	1782028678.652983	20

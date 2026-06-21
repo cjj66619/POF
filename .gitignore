@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Data & large binaries — keep code in git, keep data out by default.
+# (Comment these out if you DO want to version the sample data.)
+data/raw/video/
+*.mp4
+*.avi
+*.mov
+
+# Results that are regenerated
+results/**/*.png
+
+# Original backup archive
+_original_backup/*.zip
+
+# --- added during initial GitHub setup ---
+# obsolete 20-session raw (old algorithm, 30 Hz IMU) + their outputs
+data/raw/sessions/session_20260607_*/
+results/POF_processed_20sessions/
+# pipeline-internal pre-alignment copies (regenerated)
+_raw_*.csv
+**/_raw_*.csv
+
+# third-party reference papers (copyrighted, large)
+paper/refs/
