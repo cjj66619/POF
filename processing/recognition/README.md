@@ -61,3 +61,30 @@ Useful flags: `--window_size 50` (0.5 s @100 Hz), `--stride 25`, `--hidden_dim`,
   overall accuracy. Inverse-frequency class weights are on by default.
 - Split is **by session** (LOSO) to avoid leakage from adjacent windows.
 - `checkpoints/` holds saved weights; `data/processed/windows/` can cache windowed arrays.
+
+## `imu_events.py` — IMU as a precise gait-EVENT detector (not a fusion modality)
+
+The fusion ablation above shows that on this dataset a shank IMU adds **no**
+gait-phase accuracy over POF alone (fusion ≈ POF-only; IMU-only macro-F1 ≈0.43).
+`imu_events.py` repositions the IMU to the job it is physically good at:
+**timing heel-strike (HS)** from the left-shank signal, independently of POF/FSR,
+following the jerk + peak-heuristics approach of Zhou et al. (*Sensors* 2016,
+16(10):1634).
+
+```bash
+python processing/recognition/imu_events.py       # reads data/_stage_crop, writes figures
+```
+
+- **Gold standard** = FSR edges in `merged.csv` (`FSR_L_heel` rising = HS onset
+  of LR; `FSR_L_toe` falling = TO onset of ISW).
+- **HS** = `|jerk|` (d/dt of gravity-removed accel magnitude) peak, scored by
+  peak heuristics (r1 amplitude membership × r2 timing membership). Result on the
+  11 well-aligned segments: **recall 100 %, F1 0.85 (±150 ms), de-biased jitter
+  SD 29 ms, 87 % of steps <50 ms.** The per-session HS-vs-FSR offset (SD 11 ms)
+  doubles as an **IMU↔FSR alignment QC** (it flagged the 3 mis-aligned segments
+  `04/13/14`, excluded via `EXCLUDE`).
+- **TO** = sagittal-gyro reversal peak — a **coarse** event only (F1 ≈0.19):
+  push-off is too weak on the shank; precise TO needs a foot-mounted IMU + CWT.
+- Outputs → `results/figures/recognition/imu_events/` (`demo_trace.png`,
+  `error_hist.png`, `align_residual.png`). Key gates: `R1_MIN`, `R2_WIDTH`,
+  `TOL_F1`, `EXCLUDE` (top of file).
